@@ -100,8 +100,13 @@ p {
 }
 
 .botaoPrimario {
-  background-color: var(--brancoTitle);
-  color: var(--pretoTitle);
+  background-color: var(--bluePrimary);
+  color: #ffffff;
+}
+.botaoPrimario:hover {
+  background-color: var(--blueSecondary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 118, 255, 0.3);
 }
 
 .botaoSecundario {
@@ -248,6 +253,7 @@ main{
   height: 100%;
   position: absolute;
   inset: 0;
+  filter: hue-rotate(180deg) brightness(0.8);
 
   img,
   video {
