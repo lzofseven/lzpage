@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LZ Analytics | Métricas e Pipeline</title>
+    <link rel="icon" href="./assets/img/favicon.png" type="image/png">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -63,10 +64,10 @@
             </div>
             
             <div class="inline-flex bg-white border border-slate-200 rounded-lg p-1 shadow-sm" id="period-filters">
-                <button class="filter-btn active px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700">Hoje</button>
-                <button class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700 opacity-50 cursor-not-allowed" title="Disponível em breve">Ontem</button>
-                <button class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700 opacity-50 cursor-not-allowed" title="Disponível em breve">7 Dias</button>
-                <button class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700 opacity-50 cursor-not-allowed" title="Disponível em breve">30 Dias</button>
+                <button onclick="setPeriod('today')" class="filter-btn active px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700" data-period="today">Hoje</button>
+                <button onclick="setPeriod('yesterday')" class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700" data-period="yesterday">Ontem</button>
+                <button onclick="setPeriod('7d')" class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700" data-period="7d">7 Dias</button>
+                <button onclick="setPeriod('30d')" class="filter-btn px-4 py-1.5 text-sm font-medium rounded-md transition-colors text-slate-500 hover:text-slate-700" data-period="30d">30 Dias</button>
             </div>
         </div>
 
@@ -232,51 +233,9 @@
                     <!-- Tabela de Canais (Resumo) -->
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center">
                         <h3 class="text-lg font-bold text-slate-900 mb-4">Detalhamento</h3>
-                        <div class="space-y-4">
-                            <!-- Instagram -->
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-3 h-3 rounded-full bg-[#E1306C]"></div>
-                                    <span class="text-sm font-medium text-slate-700">Instagram</span>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="text-sm text-slate-500 font-medium">--%</span>
-                                    <span class="text-sm font-bold text-slate-900 w-12 text-right">--</span>
-                                </div>
-                            </div>
-                            <!-- Google Ads -->
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-3 h-3 rounded-full bg-[#4285F4]"></div>
-                                    <span class="text-sm font-medium text-slate-700">Google Ads</span>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="text-sm text-slate-500 font-medium">--%</span>
-                                    <span class="text-sm font-bold text-slate-900 w-12 text-right">--</span>
-                                </div>
-                            </div>
-                            <!-- Orgânico -->
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-3 h-3 rounded-full bg-[#34A853]"></div>
-                                    <span class="text-sm font-medium text-slate-700">Orgânico</span>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="text-sm text-slate-500 font-medium">--%</span>
-                                    <span class="text-sm font-bold text-slate-900 w-12 text-right">--</span>
-                                </div>
-                            </div>
-                            <!-- Direto -->
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-3 h-3 rounded-full bg-[#94A3B8]"></div>
-                                    <span class="text-sm font-medium text-slate-700">Direto</span>
-                                </div>
-                                <div class="flex items-center gap-4">
-                                    <span class="text-sm text-slate-500 font-medium">100%</span>
-                                    <span class="text-sm font-bold text-slate-900 w-12 text-right" id="val-direct">0</span>
-                                </div>
-                            </div>
+                        <div class="space-y-4" id="traffic-list">
+                            <!-- Inserido via JS -->
+                            <div class="text-slate-400 text-sm italic">Carregando fontes...</div>
                         </div>
                     </div>
                 </div>
@@ -302,59 +261,155 @@
         lucide.createIcons();
 
         let areaChartInstance = null;
+        let pieChartInstance = null;
+        let currentPeriod = 'today';
+
+        function setPeriod(period) {
+            currentPeriod = period;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.period === period);
+            });
+            loadMetrics();
+        }
 
         async function loadMetrics() {
             try {
-                const res = await fetch('/api/metrics');
+                const res = await fetch(`/api/metrics?period=${currentPeriod}`);
                 const data = await res.json();
                 
-                const todayStr = new Date().toISOString().split('T')[0];
-                const today = data.summary.find(s => s.day === todayStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
-                const yesterday = data.summary.find(s => s.day !== todayStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                const now = new Date();
+                const todayStr = now.toISOString().split('T')[0];
+                
+                // Determinar o sumário do período selecionado
+                let periodData;
+                if (currentPeriod === 'today') {
+                    periodData = data.summary.find(s => s.day === todayStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                } else if (currentPeriod === 'yesterday') {
+                    const yesterdayDate = new Date();
+                    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+                    const yestStr = yesterdayDate.toISOString().split('T')[0];
+                    periodData = data.summary.find(s => s.day === yestStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                } else {
+                    // Para 7d e 30d, somar os resultados
+                    periodData = data.summary.reduce((acc, curr) => {
+                        acc.visits += curr.visits;
+                        acc.funnel_starts += curr.funnel_starts;
+                        acc.whatsapp_clicks += curr.whatsapp_clicks;
+                        return acc;
+                    }, { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 });
+                }
+
+                // Dados de Comparação (Sempre vs Ontem se for Hoje, ou Período Anterior se possível)
+                // Por simplicidade, usaremos o próximo item no array summary como comparação
+                const compareData = data.summary[1] || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
 
                 // Atualizar KPIs
-                animateValue("val-visits", today.visits);
-                animateValue("val-starts", today.funnel_starts);
-                animateValue("val-wa", today.whatsapp_clicks);
+                animateValue("val-visits", periodData.visits);
+                animateValue("val-starts", periodData.funnel_starts);
+                animateValue("val-wa", periodData.whatsapp_clicks);
                 
-                document.getElementById('funnel-val-visits').textContent = today.visits;
-                document.getElementById('funnel-val-starts').textContent = today.funnel_starts;
-                document.getElementById('funnel-val-wa').textContent = today.whatsapp_clicks;
-                document.getElementById('val-direct').textContent = today.visits;
-                document.getElementById('history-total').textContent = `Total: ${today.visits}`;
+                // Formatar Tempo Médio
+                const mins = Math.floor(data.avgSessionTime / 60);
+                const secs = data.avgSessionTime % 60;
+                document.getElementById('val-time').textContent = `${mins}m ${secs}s`;
+                
+                document.getElementById('funnel-val-visits').textContent = periodData.visits;
+                document.getElementById('funnel-val-starts').textContent = periodData.funnel_starts;
+                document.getElementById('funnel-val-wa').textContent = periodData.whatsapp_clicks;
+                document.getElementById('history-total').textContent = `Total Período: ${periodData.visits}`;
 
                 // Tendências
-                setTrend("trend-visits", today.visits, yesterday.visits);
-                setTrend("trend-starts", today.funnel_starts, yesterday.funnel_starts);
-                setTrend("trend-wa", today.whatsapp_clicks, yesterday.whatsapp_clicks);
+                setTrend("trend-visits", periodData.visits, compareData.visits);
+                setTrend("trend-starts", periodData.funnel_starts, compareData.funnel_starts);
+                setTrend("trend-wa", periodData.whatsapp_clicks, compareData.whatsapp_clicks);
 
                 // Taxas de Conversão
-                const v = today.visits || 1;
-                const startsRate = ((today.funnel_starts / v) * 100).toFixed(1);
-                const waRate = ((today.whatsapp_clicks / v) * 100).toFixed(1);
+                const v = periodData.visits || 1;
+                const startsRate = ((periodData.funnel_starts / v) * 100).toFixed(1);
+                const waRate = ((periodData.whatsapp_clicks / v) * 100).toFixed(1);
                 
                 document.getElementById('rate-starts').textContent = `${startsRate}% dos vis.`;
                 document.getElementById('rate-wa').textContent = `${waRate}% conv.`;
 
                 // Retenção Funil
-                const ret1 = today.visits > 0 ? ((today.funnel_starts / today.visits) * 100).toFixed(1) : 0;
-                const ret2 = today.funnel_starts > 0 ? ((today.whatsapp_clicks / today.funnel_starts) * 100).toFixed(1) : 0;
+                const ret1 = periodData.visits > 0 ? ((periodData.funnel_starts / periodData.visits) * 100).toFixed(1) : 0;
+                const ret2 = periodData.funnel_starts > 0 ? ((periodData.whatsapp_clicks / periodData.funnel_starts) * 100).toFixed(1) : 0;
                 
                 document.getElementById('retention-1').textContent = `${ret1}% retenção`;
                 document.getElementById('retention-2').textContent = `${ret2}% retenção`;
 
                 // Meta Leads (50)
-                const waLeadCount = today.whatsapp_clicks;
-                const goalPct = Math.min(Math.round((waLeadCount / 50) * 100), 100);
+                const goalPct = Math.min(Math.round((periodData.whatsapp_clicks / 50) * 100), 100);
                 document.getElementById('goal-progress-text').textContent = `${goalPct}%`;
                 document.getElementById('goal-progress-bar').style.width = `${goalPct}%`;
 
-                // Atualizar gráfico de histórico (Simulado por enquanto com total de hoje no final)
-                updateAreaChart(today.visits);
+                // Gráfico de Área (Hourly)
+                updateAreaChart(data.hourlyVisits);
+
+                // Canais de Tráfego
+                updateTrafficSources(data.trafficSources, periodData.visits);
 
             } catch (err) {
                 console.error('Erro ao carregar métricas:', err);
             }
+        }
+
+        function updateAreaChart(hourlyData) {
+            if (!areaChartInstance) return;
+            
+            const labels = hourlyData.map(d => d.hour);
+            const values = hourlyData.map(d => d.count);
+            
+            areaChartInstance.data.labels = labels.length > 0 ? labels : ['Aguardando...'];
+            areaChartInstance.data.datasets[0].data = values.length > 0 ? values : [0];
+            areaChartInstance.update();
+        }
+
+        function updateTrafficSources(sources, total) {
+            if (!pieChartInstance) return;
+            
+            const list = document.getElementById('traffic-list');
+            list.innerHTML = '';
+            
+            const labels = [];
+            const values = [];
+            const colors = ['#94A3B8', '#E1306C', '#4285F4', '#34A853', '#F59E0B'];
+
+            if (sources.length === 0) {
+                list.innerHTML = '<div class="text-slate-400 text-sm">Sem dados de origem</div>';
+                pieChartInstance.data.datasets[0].data = [1];
+                pieChartInstance.data.labels = ['Sem dados'];
+                pieChartInstance.update();
+                return;
+            }
+
+            sources.forEach((s, i) => {
+                const label = s.source || 'Direto / Desconhecido';
+                const count = s.count;
+                const pct = ((count / total) * 100).toFixed(1);
+                const color = colors[i % colors.length];
+
+                labels.push(label);
+                values.push(count);
+
+                list.innerHTML += `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full" style="background-color: ${color}"></div>
+                            <span class="text-sm font-medium text-slate-700">${label}</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm text-slate-500 font-medium">${pct}%</span>
+                            <span class="text-sm font-bold text-slate-900 w-12 text-right">${count}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            pieChartInstance.data.labels = labels;
+            pieChartInstance.data.datasets[0].data = values;
+            pieChartInstance.data.datasets[0].backgroundColor = colors.slice(0, sources.length);
+            pieChartInstance.update();
         }
 
         function animateValue(id, end) {
@@ -425,18 +480,13 @@
             
             // 1. Gráfico de Pizza (Canais de Tráfego)
             const pieCtx = document.getElementById('pieChart').getContext('2d');
-            new Chart(pieCtx, {
+            pieChartInstance = new Chart(pieCtx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Direto', 'Instagram', 'Google Ads', 'Orgânico'],
+                    labels: ['DIRETO'],
                     datasets: [{
-                        data: [100, 0, 0, 0],
-                        backgroundColor: [
-                            '#94A3B8', // Direto
-                            '#E1306C', // Instagram
-                            '#4285F4', // Google Ads
-                            '#34A853'  // Orgânico
-                        ],
+                        data: [1],
+                        backgroundColor: ['#94A3B8'],
                         borderWidth: 0,
                         hoverOffset: 4
                     }]
@@ -447,15 +497,7 @@
                     cutout: '70%',
                     plugins: {
                         legend: {
-                            position: 'bottom',
-                            labels: {
-                                usePointStyle: true,
-                                padding: 20,
-                                font: {
-                                    family: "'Inter', sans-serif",
-                                    size: 12
-                                }
-                            }
+                            display: false
                         }
                     }
                 }
