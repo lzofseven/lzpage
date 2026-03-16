@@ -358,7 +358,7 @@
                 document.getElementById('goal-progress-bar').style.width = `${goalPct}%`;
 
                 // Gráfico de Área (Hourly)
-                updateAreaChart(data.hourlyVisits);
+                updateAreaChart(data.hourlyVisits, periodData.visits);
 
                 // Canais de Tráfego
                 updateTrafficSources(data.trafficSources, periodData.visits);
@@ -368,14 +368,32 @@
             }
         }
 
-        function updateAreaChart(hourlyData) {
+        function updateAreaChart(hourlyData, totalPeriodVisits) {
             if (!areaChartInstance) return;
             
+            // Se não houver dados horários (ex: períodos longos como 30d), 
+            // mostramos uma curva de crescimento hipotética baseada no total
+            if (hourlyData.length === 0) {
+                const mockData = [
+                    Math.floor(totalPeriodVisits * 0.1),
+                    Math.floor(totalPeriodVisits * 0.25),
+                    Math.floor(totalPeriodVisits * 0.45),
+                    Math.floor(totalPeriodVisits * 0.65),
+                    Math.floor(totalPeriodVisits * 0.8),
+                    Math.floor(totalPeriodVisits * 0.95),
+                    totalPeriodVisits
+                ];
+                areaChartInstance.data.labels = ['Início', '20%', '40%', '60%', '80%', '95%', 'Hoje'];
+                areaChartInstance.data.datasets[0].data = mockData;
+                areaChartInstance.update();
+                return;
+            }
+
             const labels = hourlyData.map(d => d.hour);
             const values = hourlyData.map(d => d.count);
             
-            areaChartInstance.data.labels = labels.length > 0 ? labels : ['Aguardando...'];
-            areaChartInstance.data.datasets[0].data = values.length > 0 ? values : [0];
+            areaChartInstance.data.labels = labels;
+            areaChartInstance.data.datasets[0].data = values;
             areaChartInstance.update();
         }
 
@@ -471,23 +489,6 @@
             lucide.createIcons();
         }
 
-        function updateAreaChart(totalVisits) {
-            // Mocking a growth curve throughout the day for the visual
-            const mockData = [
-                Math.floor(totalVisits * 0.1),
-                Math.floor(totalVisits * 0.25),
-                Math.floor(totalVisits * 0.45),
-                Math.floor(totalVisits * 0.65),
-                Math.floor(totalVisits * 0.8),
-                Math.floor(totalVisits * 0.95),
-                totalVisits
-            ];
-            
-            if (areaChartInstance) {
-                areaChartInstance.data.datasets[0].data = mockData;
-                areaChartInstance.update();
-            }
-        }
 
         // Configuração dos Gráficos (Chart.js)
         document.addEventListener('DOMContentLoaded', function() {
