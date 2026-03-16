@@ -1,5 +1,19 @@
+// Função de rastreamento D1
+async function trackEvent(type) {
+    try {
+        fetch('/api/track', {
+            method: 'POST',
+            body: JSON.stringify({ type, page: 'orcamento' }),
+            headers: { 'Content-Type': 'application/json' }
+        });
+    } catch (e) {
+        console.error('Tracking error:', e);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    const steps = document.querySelectorAll('.step');
+    trackEvent('visit');
+    const sections = document.querySelectorAll('.step');
     const nextBtn = document.getElementById('nextBtn');
     const prevBtn = document.getElementById('prevBtn');
     const progressFill = document.getElementById('progressFill');
@@ -7,14 +21,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('orcamentoForm');
 
     let currentStep = 1;
-    const totalSteps = steps.length;
+    const totalSteps = sections.length;
 
     function updateSteps() {
-        steps.forEach((step, index) => {
+        sections.forEach((step, index) => {
             step.classList.toggle('active', index === currentStep - 1);
         });
 
         // GSAP Animation for smooth entry
+        // Tracking da etapa
+        trackEvent(`step_${currentStep}`);
+        
         gsap.fromTo(`.step[data-step="${currentStep}"]`, 
             { opacity: 0, x: 50 }, 
             { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }
@@ -119,10 +136,11 @@ document.addEventListener('DOMContentLoaded', () => {
         message += `_Enviado via Funil de Orçamento_`;
 
         const whatsappNumber = '5591981588512';
-        const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 
         // Abre WhatsApp IMEDIATAMENTE antes que o browser bloqueie
-        window.open(url, '_blank');
+        trackEvent('whatsapp_click');
+        window.open(whatsappUrl, '_blank');
         
         // Reseta botão após um tempo
         setTimeout(() => {

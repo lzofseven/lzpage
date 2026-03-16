@@ -1,0 +1,11 @@
+{
+  "name": "loohansb",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lzpage-db",
+      "database_id": "09046833-a4fe-4cb8-be38-fce05866b9ea"
+    }
+  ]
+}
