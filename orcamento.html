@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./assets/img/favicon.png" type="image/png">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+    </style>
+    <title>Orcamento | loohansb</title>
+</head>
+<body class="body-funil">
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <header class="header-funil">
+                <a href="index.html" class="voltar">
+                    <img src="assets/img/seta-botaoprimario.svg" style="transform: rotate(180deg); width: 20px;" alt="">
+                    Voltar
+                </a>
+                <h1><b>loohan</b>sb</h1>
+            </header>
+
+            <main class="funil-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="step-counter" id="stepCounter">Pergunta 1 de 10</div>
+
+                <form id="orcamentoForm" class="form-funil">
+                    <!-- Etapa 1 -->
+                    <div class="step active" data-step="1">
+                        <h2>Olá, qual seu nome?</h2>
+                        <input type="text" name="nome" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="step" data-step="2">
+                        <h2>Qual e-mail você mais usa?</h2>
+                        <input type="email" name="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="step" data-step="3">
+                        <h2>E o seu telefone?</h2>
+                        <input type="tel" name="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <!-- Etapa 4 -->
+                    <div class="step" data-step="4">
+                        <h2>Qual seu Instagram?</h2>
+                        <input type="text" name="instagram" placeholder="@seuusuario">
+                    </div>
+
+                    <!-- Etapa 5 -->
+                    <div class="step" data-step="5">
+                        <h2>Qual o site da empresa?</h2>
+                        <input type="url" name="site" placeholder="https://www.empresa.com.br">
+                    </div>
+
+                    <!-- Etapa 6 -->
+                    <div class="step" data-step="6">
+                        <h2>Qual o nome da Empresa?</h2>
+                        <input type="text" name="empresa" placeholder="Nome da sua empresa">
+                    </div>
+
+                    <!-- Etapa 7 -->
+                    <div class="step" data-step="7">
+                        <h2>Qual é o cargo que você ocupa?</h2>
+                        <input type="text" name="cargo" placeholder="Ex: Diretor, Gerente, CEO">
+                    </div>
+
+                    <!-- Etapa 8 -->
+                    <div class="step" data-step="8">
+                        <h2>Qual problema você espera que o nosso serviço solucione para você?</h2>
+                        <textarea name="problema" placeholder="Descreva brevemente sua necessidade" rows="4"></textarea>
+                    </div>
+
+                    <!-- Etapa 9 -->
+                    <div class="step" data-step="9">
+                        <h2>Qual sua urgência para resolver esse problema?</h2>
+                        <div class="urgencia-options">
+                            <label><input type="radio" name="urgencia" value="1"> 1 (Pouca)</label>
+                            <label><input type="radio" name="urgencia" value="2"> 2</label>
+                            <label><input type="radio" name="urgencia" value="3"> 3</label>
+                            <label><input type="radio" name="urgencia" value="4"> 4</label>
+                            <label><input type="radio" name="urgencia" value="5"> 5 (Muita)</label>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 10 -->
+                    <div class="step" data-step="10">
+                        <h2>Você tem algum sócio que influencia na decisão?</h2>
+                        <div class="radio-options">
+                            <label><input type="radio" name="socio" value="Sim"> Sim</label>
+                            <label><input type="radio" name="socio" value="Não"> Não</label>
+                        </div>
+                    </div>
+
+                    <div class="funil-botoes">
+                        <button type="button" id="prevBtn" class="botaoSecundario" style="display: none;">Anterior</button>
+                        <button type="button" id="nextBtn" class="botaoPrimario">Continuar</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="./assets/js/gsap.min.js"></script>
+    <script src="orcamento.js"></script>
+</body>
+</html>
