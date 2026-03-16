@@ -9,10 +9,10 @@
   --brancoText: rgba(255, 255, 255, 0.75);
   --pretoTitle: rgba(0, 0, 0, 0.9);
   --pretoText: rgba(0, 0, 0, 0.75);
-  --bluePrimary: #0088FF; /* Slightly more vibrant blue */
-  --blueSecondary: #00E0FF; /* More vibrant cyan-blue */
-  --blueGradient: linear-gradient(135deg, #0088FF 0%, #00E0FF 100%);
-  --blueTint: rgba(0, 136, 255, 0.25);
+  --bluePrimary: #0066FF; /* Pure blue */
+  --blueSecondary: #00D2FF; /* Cyber cyan */
+  --blueGradient: linear-gradient(135deg, #0066FF 0%, #00D2FF 100%);
+  --blueTint: rgba(0, 102, 255, 0.25);
 }
 
 @font-face {
@@ -112,7 +112,7 @@ p {
 .botaoPrimario:hover {
   background-color: var(--blueSecondary);
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 118, 255, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 102, 255, 0.6);
 }
 
 .botaoSecundario {
@@ -258,7 +258,7 @@ main{
   img,
   video {
     width: 100%;
-    filter: hue-rotate(180deg) brightness(0.9) contrast(1.1);
+    filter: hue-rotate(185deg) brightness(0.8) contrast(1.2) saturate(1.4);
     object-fit: cover;
     object-position: center;
     position: absolute;
