@@ -827,15 +827,16 @@ footer {
 .step input[type="url"],
 .step textarea {
     width: 100%;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
     border: none;
     border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-    padding: 20px 0;
+    padding: 20px 15px;
     font-size: clamp(18px, 1.5vw, 24px);
     color: var(--brancoTitle);
     font-family: "Inter", sans-serif;
     outline: none;
-    transition: border-color 0.3s;
+    transition: all 0.3s;
+    border-radius: 8px 8px 0 0;
 }
 
 .step input:focus,
