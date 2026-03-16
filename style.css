@@ -15,6 +15,32 @@
   --blueTint: rgba(0, 102, 255, 0.25);
 }
 
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bluePrimary);
+  border-radius: 10px;
+  border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blueSecondary);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bluePrimary) #000;
+}
+
+
 @font-face {
   font-family: "Clash";
   src: url("./assets/fonts/ClashDisplay-Bold.ttf");
