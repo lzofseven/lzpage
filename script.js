@@ -484,6 +484,18 @@ const loader = new GLTFLoader();
 
 loader.load("assets/img/diamond-compressed.glb", (objetoCarregado) => {
   objeto = objetoCarregado.scene;
+
+  // OVERRIDE MATERIAL PARA "CRISTAL"
+  objeto.traverse((child) => {
+    if (child.isMesh) {
+      child.material.color.setHex(0xe0f7ff); // Branco ciano claro
+      child.material.emissive.setHex(0x001a33); // Azul profundo suave para emissão
+      child.material.metalness = 0.9;
+      child.material.roughness = 0.05;
+      if (child.material.map) child.material.map = null; // Remove texturas que possam ter amarelo
+    }
+  });
+
   objeto.position.z = -12;
   objeto.position.y = 2;
 

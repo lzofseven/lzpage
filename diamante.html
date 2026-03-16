@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animação Diamante - Standalone</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: #000;
+            font-family: sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Área para permitir o scroll */
+        .spacer {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2vw;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+        }
+
+        /* Container da animação */
+        .animations {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .div3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .div3d canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .div3d h2 {
+            position: absolute;
+            font-size: 10vw;
+            z-index: 2;
+            pointer-events: none;
+            text-align: center;
+            width: 100%;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="spacer">Role para baixo para ver o diamante</div>
+
+    <div class="animations">
+        <section class="div3d">
+            <h2 class="texto-diamante">DIAMANTE</h2>
+        </section>
+    </div>
+
+    <div class="spacer">Fim da animação</div>
+
+    <!-- Scripts GSAP e Plugins Locais -->
+    <script src="./assets/js/gsap.min.js"></script>
+    <script src="./assets/js/ScrollTrigger.min.js"></script>
+    <script src="./assets/js/SplitText.min.js"></script>
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@latest/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from "three";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+        // 1. Configuração da Cena
+        const cena = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 4;
+
+        // 2. Iluminação
+        const luzAmbiente = new THREE.AmbientLight("white", 1);
+        const luzDirecional = new THREE.DirectionalLight("white", 2);
+        luzDirecional.position.set(5, 5, 5);
+        cena.add(luzAmbiente, luzDirecional);
+
+        // 3. Renderizador
+        const renderizador = new THREE.WebGLRenderer({ 
+            antialias: true, 
+            alpha: true,
+            powerPreference: "high-performance" 
+        });
+        renderizador.setSize(window.innerWidth, window.innerHeight);
+        renderizador.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderizador.outputColorSpace = THREE.SRGBColorSpace;
+        renderizador.toneMapping = THREE.ACESFilmicToneMapping;
+        renderizador.toneMappingExposure = 1.2;
+
+        const div3d = document.querySelector(".div3d");
+        div3d.appendChild(renderizador.domElement);
+
+        // 4. Ambiente (HDRI)
+        const textureLoader = new THREE.TextureLoader();
+        textureLoader.load("assets/img/hdri.webp", function (texture) {
+            texture.mapping = THREE.EquirectangularReflectionMapping;
+            const pmrem = new THREE.PMREMGenerator(renderizador);
+            cena.environment = pmrem.fromEquirectangular(texture).texture;
+            texture.dispose();
+            pmrem.dispose();
+        });
+
+        // 5. Carregamento do Modelo e Timelines
+        let objeto;
+        const loader = new GLTFLoader();
+
+        loader.load("assets/img/diamond-compressed.glb", (objetoCarregado) => {
+            objeto = objetoCarregado.scene;
+
+            // OVERRIDE MATERIAL PARA "CRISTAL"
+            objeto.traverse((child) => {
+                if (child.isMesh) {
+                    child.material.color.setHex(0xe0f7ff); // Branco ciano claro
+                    child.material.emissive.setHex(0x001a33); // Azul profundo suave
+                    child.material.metalness = 0.9;
+                    child.material.roughness = 0.05;
+                    if (child.material.map) child.material.map = null;
+                }
+            });
+
+            objeto.position.z = -12;
+            objeto.position.y = 2;
+            cena.add(objeto);
+
+            // Timeline do Diamante vinculada ao Scroll
+            gsap.registerPlugin(ScrollTrigger);
+            
+            const tl3d = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".animations",
+                    scrub: true,
+                    pin: true,
+                    start: "top top",
+                    end: "+=2000",
+                },
+            });
+
+            tl3d.to(objeto.position, { x: 0, y: 0, duration: 1 });
+            tl3d.to(objeto.rotation, { x: 1.5 * Math.PI, duration: 1 }, "<");
+            tl3d.to(objeto.position, { z: 3.2, duration: 0.2 }, "-=.1");
+        });
+
+        // 6. Animação do Texto
+        const textH2 = document.querySelector(".texto-diamante");
+        
+        // Verificação se o SplitText está disponível (caso o JS local não carregue)
+        window.addEventListener('load', () => {
+            if (typeof SplitText !== "undefined") {
+                const split = new SplitText(textH2, { type: "chars" });
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: ".animations",
+                        scrub: 2,
+                        start: "0% 50%",
+                        end: "+=2000",
+                    }
+                }).from(split.chars, {
+                    opacity: 0,
+                    filter: "blur(20px)",
+                    duration: 1,
+                    stagger: { each: 0.1, from: "random" }
+                });
+            }
+        });
+
+        // 7. Loop de Animação (Otimizado)
+        let isVisible = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                isVisible = entry.isIntersecting;
+                if (isVisible) animar();
+            });
+        }, { threshold: 0.1 });
+
+        observer.observe(div3d);
+
+        function animar() {
+            if (!isVisible) return;
+            if (objeto) objeto.rotation.y += 0.005;
+            renderizador.render(cena, camera);
+            requestAnimationFrame(animar);
+        }
+
+        // Window Resize
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderizador.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
