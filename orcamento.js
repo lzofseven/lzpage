@@ -1,5 +1,13 @@
 // Função de rastreamento D1
 async function trackEvent(type) {
+    // Anti-Spam: Não contar visita se já visitou hoje
+    if (type === 'visit') {
+        const today = new Date().toISOString().split('T')[0];
+        const lastVisit = localStorage.getItem('lz_last_visit');
+        if (lastVisit === today) return;
+        localStorage.setItem('lz_last_visit', today);
+    }
+
     try {
         fetch('/api/track', {
             method: 'POST',
