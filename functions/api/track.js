@@ -1,5 +1,5 @@
 export async function onRequestPost({ request, env }) {
-    const { type, page } = await request.json();
+    const { type, page, metadata } = await request.json();
     
     if (!type) {
         return new Response("Missing type", { status: 400 });
@@ -8,8 +8,8 @@ export async function onRequestPost({ request, env }) {
     try {
         // Inserir o evento na tabela de eventos
         await env.DB.prepare(
-            "INSERT INTO events (type, page) VALUES (?, ?)"
-        ).bind(type, page || null).run();
+            "INSERT INTO events (type, page, metadata) VALUES (?, ?, ?)"
+        ).bind(type, page || null, metadata || null).run();
 
         // Atualizar o sumário diário (upsert)
         const today = new Date().toISOString().split('T')[0];

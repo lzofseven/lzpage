@@ -275,7 +275,10 @@
         async function loadMetrics() {
             try {
                 const res = await fetch(`/api/metrics?period=${currentPeriod}`);
-                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    throw new Error(`HTTP error! status: ${res.status} - Configuração/BD Local: ${errorText}`);
+                }
                 
                 const data = await res.json();
                 console.log("Métricas carregadas:", data);

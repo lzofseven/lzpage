@@ -1,5 +1,21 @@
 // Função de rastreamento D1
 async function trackEvent(type) {
+    // Identificar origem do tráfego
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get('utm_source');
+    let source = 'Direto';
+    
+    if (utmSource === 'instagram') {
+        source = 'Instagram';
+    } else if (document.referrer) {
+        try {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.hostname !== window.location.hostname) {
+                source = 'Orgânico';
+            }
+        } catch(e) {}
+    }
+
     // Anti-Spam: Não contar visita se já visitou hoje
     if (type === 'visit') {
         const today = new Date().toISOString().split('T')[0];
@@ -11,7 +27,7 @@ async function trackEvent(type) {
     try {
         fetch('/api/track', {
             method: 'POST',
-            body: JSON.stringify({ type, page: 'orcamento' }),
+            body: JSON.stringify({ type, page: 'orcamento', metadata: source }),
             headers: { 'Content-Type': 'application/json' }
         });
     } catch (e) {
