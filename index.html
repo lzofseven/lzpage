@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+    </style>
+    <title>Grupo WebHub - Clone</title>
+  </head>
+  <body>
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main>
+          <section class="hero">
+            <div class="midiaBackground">
+              <img src="assets/img/bg-hero.webp" alt="" />
+            </div>
+            <div class="conteudo">
+              <div class="cardSubtitulo">
+                <video
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  src="assets/img/card-subtitulo.mp4"
+                ></video>
+                <h3>VAMOS CRIAR ALGO INCRÍVEL JUNTOS</h3>
+              </div>
+              <h2 class="textoAnimado">
+                Criamos experiências digitais sob medida para marcas que querem
+                se destacar
+              </h2>
+              <p>
+                Somos uma agência de desenvolvimento criativo especializada em
+                projetos modernos, interativos e focados em conversão.
+                Transformamos ideias em produtos digitais funcionais e
+                escaláveis.
+              </p>
+              <div class="botoes">
+                <a
+                  target="_blank"
+                  class="botaoPrimario"
+                  href="https://grupowebhub.com.br/orcamento"
+                >
+                  Solicitar orçamento
+                  <img src="assets/img/seta-botaoprimario.svg" alt="" />
+                </a>
+                <a
+                  target="_blank"
+                  href="https://wa.me/5512991532879"
+                  class="botaoSecundario"
+                >
+                  Entrar em contato
+                  <img src="assets/img/seta-botaocontato.svg" alt="" />
+                </a>
+              </div>
+            </div>
+            <div class="transition">
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+          </section>
+
+          <div class="textoTransicao">
+            <p class="textoAnimado2">
+              Não acreditamos em soluções genéricas. Cada projeto é pensado do
+              zero, unindo estratégia, design e desenvolvimento.
+            </p>
+          </div>
+        </main>
+
+        <div class="animations">
+          <section class="div3d">
+            <h2>Design Único</h2>
+            <h2>Animações</h2>
+            <h2>Otimização</h2>
+          </section>
+
+          <footer>
+            <div class="midiaBackground">
+              <img src="assets/img/bg-footer.webp" alt="" />
+            </div>
+            <div class="webhubFooter">
+              <h2><b>web</b>hub</h2>
+              <div>
+                <p>© 2026 Gustavo Campelo - All rights reserved</p>
+                <a href=""><p>Política de Privacidade</p></a>
+              </div>
+            </div>
+            <div class="conteudo">
+              <h2>Seu negócio é único, seu projeto também precisa ser</h2>
+
+              <div class="botoes">
+                <a
+                  href="#"
+                  class="botaoPrimario"
+                >
+                  Solicitar orçamento
+                  <img src="assets/img/seta-botaoprimario.svg" alt="" />
+                </a>
+                <a
+                  href="#"
+                  class="botaoSecundario"
+                >
+                  Entrar em contato
+                  <img src="assets/img/seta-botaocontato.svg" alt="" />
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <header>
+      <h1><b>web</b>hub</h1>
+      <img src="assets/img/logo.svg" alt="">
+    </header>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+      <div class="preloader-text">0%</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollSmoother.min.js"></script>
+    <!-- Note: SplitText is usually a club GSAP plugin. I'll use a public one if needed, but let's see if CDN works -->
+    <script src="https://assets.codepen.io/16327/SplitText3.min.js"></script> 
+    
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@latest/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
