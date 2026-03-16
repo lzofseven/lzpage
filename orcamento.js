@@ -75,25 +75,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    async function sendToGoogleSheets(data) {
-        // ESSA URL SERÁ FORNECIDA PELO USUÁRIO APÓS IMPLANTAR O APPS SCRIPT
+    function sendToGoogleSheets(data) {
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5iE77mYmxZT4PJMdwgY4jLuqOYK-txAjWY72-CiVeMvDmaFTI9fDGRZ5M162r2OwU4Q/exec"; 
         
-        if (SCRIPT_URL === "URL_DO_SEU_WEBHOOK_AQUI") return;
+        if (SCRIPT_URL.includes("URL_DO_SEU_WEBHOOK_AQUI")) return;
 
-        try {
-            await fetch(SCRIPT_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
-            });
-        } catch (error) {
-            console.error("Erro ao enviar para Sheets:", error);
-        }
+        // Envio em background (sem await) para não travar o WhatsApp
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                // Em modo no-cors, só aceita certos tipos. 
+                // O Apps Script recebe o body mesmo assim.
+                "Content-Type": "text/plain" 
+            },
+            body: JSON.stringify(data)
+        }).catch(err => console.error("Erro background sheets:", err));
     }
 
-    async function sendToWhatsApp() {
+    function sendToWhatsApp() {
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
         nextBtn.disabled = true;
         nextBtn.innerText = "Enviando...";
 
-        // Envia para o Google Sheets em paralelo (sem bloquear o UX)
-        await sendToGoogleSheets(data);
+        // Envia para o Google Sheets (background)
+        sendToGoogleSheets(data);
 
         // Formata mensagem para WhatsApp
         let message = `*Novo Pedido de Orçamento - loohansb*%0A%0A`;
@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const whatsappNumber = '5591981588512';
         const url = `https://wa.me/${whatsappNumber}?text=${message}`;
 
+        // Abre WhatsApp IMEDIATAMENTE antes que o browser bloqueie
         window.open(url, '_blank');
         
         // Reseta botão após um tempo
