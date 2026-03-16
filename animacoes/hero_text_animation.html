@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animação: Random Blur Reveal</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+        
+        @font-face {
+            font-family: "Clash";
+            src: url("../assets/fonts/ClashDisplay-Bold.ttf");
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: "Inter", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        h2.textoAnimado {
+            font-family: "Clash", sans-serif;
+            font-size: 5vw;
+            line-height: 1.2;
+            font-weight: 400;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 768px) {
+            h2.textoAnimado {
+                font-size: 8vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 class="textoAnimado">
+            Desenvolvemos Sites, Sistemas, SaaS e Aplicativos de alta performance
+        </h2>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../assets/js/gsap.min.js"></script>
+    <script src="../assets/js/SplitText.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const texto = document.querySelector(".textoAnimado");
+            
+            // Inicia o SplitText
+            const split = new SplitText(texto, { types: "lines, words, chars" });
+
+            // Animação GSAP (Random Blur Reveal)
+            gsap.from(split.chars, {
+                filter: "blur(20px)",
+                opacity: 0,
+                duration: 0.8,
+                stagger: {
+                    each: 0.05,
+                    from: "random",
+                },
+                ease: "power2.out",
+                onComplete: () => {
+                    // Limpeza opcional para evitar problemas de layout após animação
+                    // split.revert(); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
