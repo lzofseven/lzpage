@@ -9,6 +9,9 @@
   --brancoText: rgba(255, 255, 255, 0.75);
   --pretoTitle: rgba(0, 0, 0, 0.9);
   --pretoText: rgba(0, 0, 0, 0.75);
+  --bluePrimary: #0076FF;
+  --blueSecondary: #00C2FF;
+  --blueGradient: linear-gradient(135deg, #0076FF 0%, #00C2FF 100%);
 }
 
 @font-face {
