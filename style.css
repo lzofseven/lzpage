@@ -314,6 +314,115 @@ main{
   }
 }
 
+/* SEÇÃO PROJETOS */
+.projetos {
+  width: 100%;
+  padding: 8vw 4vw;
+  background-color: #000;
+  position: relative;
+  z-index: 2;
+}
+
+.titulo-secao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 5vw;
+}
+
+.titulo-secao h2 {
+  margin: 2vw 0 1vw;
+  font-size: 4.5vw;
+}
+
+.titulo-secao p {
+  width: 45vw;
+  font-size: 1.2vw;
+  color: var(--brancoText);
+}
+
+.grid-projetos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+}
+
+.card-projeto {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-projeto:hover {
+  transform: translateY(-10px);
+  border-color: var(--bluePrimary);
+}
+
+.imagem-projeto {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--blueGradient);
+  opacity: 0.6;
+}
+
+.imagem-projeto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: grayscale(1) brightness(0.8);
+}
+
+.card-projeto:hover .imagem-projeto img {
+  transform: scale(1.1);
+  filter: grayscale(0) brightness(1);
+}
+
+.info-projeto {
+  padding: 1.5vw;
+}
+
+.info-projeto h3 {
+  font-size: 1.5vw;
+  font-family: "Clash", sans-serif;
+  margin-bottom: 0.5vw;
+  color: var(--brancoTitle);
+}
+
+.info-projeto p {
+  font-size: 0.9vw;
+  color: var(--blueSecondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 1024px) {
+  .grid-projetos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .titulo-secao h2 { font-size: 6vw; }
+  .titulo-secao p { width: 80vw; font-size: 3vw; }
+  .info-projeto h3 { font-size: 3vw; }
+}
+
+@media (max-width: 600px) {
+  .grid-projetos {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .titulo-secao h2 { font-size: 10vw; line-height: 11vw; }
+  .info-projeto h3 { font-size: 5vw; }
+  .info-projeto p { font-size: 3vw; }
+}
+
+
 .animations {
   width: 100%;
   min-height: 100vh;
