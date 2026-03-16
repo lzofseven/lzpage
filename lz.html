@@ -339,8 +339,15 @@
                 document.getElementById('rate-wa').textContent = `${waRate}% conv.`;
 
                 // Retenção Funil
-                const ret1 = periodData.visits > 0 ? ((periodData.funnel_starts / periodData.visits) * 100).toFixed(1) : 0;
-                const ret2 = periodData.funnel_starts > 0 ? ((periodData.whatsapp_clicks / periodData.funnel_starts) * 100).toFixed(1) : 0;
+                const ret1 = periodData.visits > 0 ? Math.min(100, (periodData.funnel_starts / periodData.visits) * 100).toFixed(1) : 0;
+                
+                let ret2 = 0;
+                if (periodData.funnel_starts > 0) {
+                    ret2 = Math.min(100, (periodData.whatsapp_clicks / periodData.funnel_starts) * 100).toFixed(1);
+                } else if (periodData.whatsapp_clicks > 0 && periodData.visits > 0) {
+                    // Usuários acessaram direto o checkout e pularam a etapa do meio
+                    ret2 = Math.min(100, (periodData.whatsapp_clicks / periodData.visits) * 100).toFixed(1);
+                }
                 
                 document.getElementById('retention-1').textContent = `${ret1}% retenção`;
                 document.getElementById('retention-2').textContent = `${ret2}% retenção`;

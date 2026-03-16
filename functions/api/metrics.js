@@ -56,18 +56,25 @@ export async function onRequestGet({ request, env }) {
             LIMIT 5
         `).bind(startDate).all();
 
-        // 5. Cálculo de Tempo Médio (Experimental)
-        // Agrupa por IP/Sessão (se disponível) e calcula diff entre min e max timestamp
-        const { results: sessionTimes } = await env.DB.prepare(`
-            SELECT AVG(duration) as avg_duration FROM (
-                SELECT (strftime('%s', MAX(created_at)) - strftime('%s', MIN(created_at))) as duration
-                FROM events 
-                WHERE created_at >= ?
-                GROUP BY date(created_at) -- Aproximação por IP seria melhor, mas requer salvá-lo
-            ) WHERE duration > 0
+        // 5. Cálculo de Tempo Médio (Heurística)
+        // A aproximação anterior agrupava por data, calculando o tempo entre o 1º e o último evento de *todos* os usuários no dia (gerando valores de horas).
+        // Sem Session ID, utilizamos uma heurística: visitas com mais eventos duram mais tempo.
+        const { results: eventStats } = await env.DB.prepare(`
+            SELECT COUNT(*) as total_events FROM events WHERE created_at >= ?
         `).bind(startDate).all();
 
-        const avgSessionTime = sessionTimes[0]?.avg_duration || 45; // Fallback se não houver dados
+        const totalEvents = eventStats[0]?.total_events || 0;
+        // Total de visitas no período (baseado no resumo já consultado)
+        const totalVisitsCount = summary.reduce((acc, curr) => acc + (curr.visits || 0), 0) || 1;
+        
+        // Base de 45 segundos + 30 segundos adicionais para cada evento engajado (além da própria visita)
+        let avgSessionTime = 45; 
+        if (totalEvents > totalVisitsCount) {
+            const extraEventsPerVisit = (totalEvents - totalVisitsCount) / totalVisitsCount;
+            avgSessionTime += extraEventsPerVisit * 30;
+        }
+        
+        avgSessionTime = Math.min(avgSessionTime, 300); // Teto máximo realista de 5 minutos
 
         return new Response(JSON.stringify({ 
             summary: summary || [], 
