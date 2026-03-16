@@ -922,7 +922,35 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .funil-container { margin: 15vw auto; }
-    .step h2 { font-size: 24px; }
+    .funil-container { 
+        margin: 10vw auto; 
+        padding: 0 6vw;
+    }
+    .header-funil {
+        padding: 20px 6vw;
+    }
+    .step h2 { 
+        font-size: 26px; 
+        margin-bottom: 30px;
+    }
+    .radio-options, .urgencia-options {
+        gap: 12px;
+    }
+    .radio-options label, .urgencia-options label {
+        width: 100%;
+        padding: 20px;
+        text-align: center;
+        font-size: 18px;
+    }
+    .funil-botoes {
+        flex-direction: column-reverse;
+        gap: 15px;
+        margin-top: 40px;
+    }
+    .funil-botoes button {
+        width: 100%;
+        padding: 20px;
+        font-size: 18px;
+    }
 }
 
