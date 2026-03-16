@@ -275,7 +275,12 @@
         async function loadMetrics() {
             try {
                 const res = await fetch(`/api/metrics?period=${currentPeriod}`);
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                
                 const data = await res.json();
+                console.log("Métricas carregadas:", data);
+
+                const summary = data.summary || [];
                 
                 const now = new Date();
                 const todayStr = now.toISOString().split('T')[0];
@@ -283,25 +288,24 @@
                 // Determinar o sumário do período selecionado
                 let periodData;
                 if (currentPeriod === 'today') {
-                    periodData = data.summary.find(s => s.day === todayStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                    periodData = summary.find(s => s.day === todayStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
                 } else if (currentPeriod === 'yesterday') {
                     const yesterdayDate = new Date();
                     yesterdayDate.setDate(yesterdayDate.getDate() - 1);
                     const yestStr = yesterdayDate.toISOString().split('T')[0];
-                    periodData = data.summary.find(s => s.day === yestStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                    periodData = summary.find(s => s.day === yestStr) || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
                 } else {
                     // Para 7d e 30d, somar os resultados
-                    periodData = data.summary.reduce((acc, curr) => {
-                        acc.visits += curr.visits;
-                        acc.funnel_starts += curr.funnel_starts;
-                        acc.whatsapp_clicks += curr.whatsapp_clicks;
+                    periodData = summary.reduce((acc, curr) => {
+                        acc.visits += curr.visits || 0;
+                        acc.funnel_starts += curr.funnel_starts || 0;
+                        acc.whatsapp_clicks += curr.whatsapp_clicks || 0;
                         return acc;
                     }, { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 });
                 }
 
                 // Dados de Comparação (Sempre vs Ontem se for Hoje, ou Período Anterior se possível)
-                // Por simplicidade, usaremos o próximo item no array summary como comparação
-                const compareData = data.summary[1] || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
+                const compareData = summary[1] || { visits: 0, funnel_starts: 0, whatsapp_clicks: 0 };
 
                 // Atualizar KPIs
                 animateValue("val-visits", periodData.visits);
