@@ -922,12 +922,23 @@ footer {
 }
 
 @media (max-width: 600px) {
+    .header-funil {
+        padding: 15px 6vw;
+    }
+    .header-funil h1 {
+        font-size: 20px;
+    }
+    .voltar {
+        padding: 8px 15px;
+        font-size: 13px;
+        gap: 6px;
+    }
+    .voltar img {
+        width: 16px !important;
+    }
     .funil-container { 
         margin: 10vw auto; 
         padding: 0 6vw;
-    }
-    .header-funil {
-        padding: 20px 6vw;
     }
     .step h2 { 
         font-size: 26px; 
