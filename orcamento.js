@@ -75,11 +75,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    function sendToWhatsApp() {
+    async function sendToGoogleSheets(data) {
+        // ESSA URL SERÁ FORNECIDA PELO USUÁRIO APÓS IMPLANTAR O APPS SCRIPT
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5iE77mYmxZT4PJMdwgY4jLuqOYK-txAjWY72-CiVeMvDmaFTI9fDGRZ5M162r2OwU4Q/exec"; 
+        
+        if (SCRIPT_URL === "URL_DO_SEU_WEBHOOK_AQUI") return;
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+        } catch (error) {
+            console.error("Erro ao enviar para Sheets:", error);
+        }
+    }
+
+    async function sendToWhatsApp() {
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
-        // Format message for WhatsApp
+        // Desabilita botão e mostra feedback
+        nextBtn.disabled = true;
+        nextBtn.innerText = "Enviando...";
+
+        // Envia para o Google Sheets em paralelo (sem bloquear o UX)
+        await sendToGoogleSheets(data);
+
+        // Formata mensagem para WhatsApp
         let message = `*Novo Pedido de Orçamento - loohansb*%0A%0A`;
         message += `*Nome:* ${data.nome}%0A`;
         message += `*Email:* ${data.email}%0A`;
@@ -97,6 +122,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = `https://wa.me/${whatsappNumber}?text=${message}`;
 
         window.open(url, '_blank');
+        
+        // Reseta botão após um tempo
+        setTimeout(() => {
+            nextBtn.disabled = false;
+            nextBtn.innerText = 'Enviar para WhatsApp';
+        }, 3000);
     }
 
     // Initialize
