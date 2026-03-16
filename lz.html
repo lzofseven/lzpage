@@ -389,8 +389,15 @@
                 return;
             }
 
-            const labels = hourlyData.map(d => d.hour);
-            const values = hourlyData.map(d => d.count);
+            const labels = [];
+            const values = [];
+            let cumulative = 0;
+
+            hourlyData.forEach(d => {
+                labels.push(d.hour);
+                cumulative += d.count;
+                values.push(cumulative);
+            });
             
             areaChartInstance.data.labels = labels;
             areaChartInstance.data.datasets[0].data = values;

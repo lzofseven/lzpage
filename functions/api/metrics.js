@@ -37,9 +37,9 @@ export async function onRequestGet({ request, env }) {
             "SELECT type, COUNT(*) as count FROM events WHERE created_at >= ? AND type LIKE 'step_%' GROUP BY type ORDER BY type ASC"
         ).bind(startDate).all();
 
-        // 3. Volume de Visitas por Hora (Hoje) - Para o gráfico de área
+        // 3. Volume de Visitas por Minuto (Hoje) - Para o gráfico de área
         const { results: hourlyVisits } = await env.DB.prepare(`
-            SELECT strftime('%H:00', created_at) as hour, COUNT(*) as count 
+            SELECT strftime('%H:%M', created_at) as hour, COUNT(*) as count 
             FROM events 
             WHERE created_at >= ? AND type = 'visit'
             GROUP BY hour 
