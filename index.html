@@ -16,7 +16,7 @@
         <main>
           <section class="hero">
             <div class="midiaBackground">
-              <img src="assets/img/bg-hero.webp" alt="" />
+              <img src="assets/img/bg-hero.webp" alt="" fetchpriority="high" decoding="sync" />
             </div>
             <div class="conteudo">
               <div class="cardSubtitulo">
@@ -25,6 +25,7 @@
                   loop
                   muted
                   playsinline
+                  preload="auto"
                   src="assets/img/card-subtitulo.mp4"
                 ></video>
                 <h3>VAMOS CRIAR ALGO INCRÍVEL JUNTOS</h3>
@@ -90,7 +91,7 @@
 
           <footer>
             <div class="midiaBackground">
-              <img src="assets/img/bg-footer.webp" alt="" />
+              <img src="assets/img/bg-footer.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="webhubFooter">
               <h2><b>web</b>hub</h2>
@@ -108,14 +109,14 @@
                   class="botaoPrimario"
                 >
                   Solicitar orçamento
-                  <img src="assets/img/seta-botaoprimario.svg" alt="" />
+                  <img src="assets/img/seta-botaoprimario.svg" alt="" loading="lazy" />
                 </a>
                 <a
                   href="#"
                   class="botaoSecundario"
                 >
                   Entrar em contato
-                  <img src="assets/img/seta-botaocontato.svg" alt="" />
+                  <img src="assets/img/seta-botaocontato.svg" alt="" loading="lazy" />
                 </a>
               </div>
             </div>

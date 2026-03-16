@@ -331,23 +331,46 @@ window.addEventListener("load", () => {
   midiaBackgroundFooter.appendChild(videoFooter);
 });
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+// ========================================
+// 3. GSAP & PLUGINS REGISTRATION
+// ========================================
+
+try {
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+  console.log("✅ GSAP Plugins registered successfully");
+} catch (e) {
+  console.error("❌ Error registering GSAP plugins:", e);
+}
 
 if (window.innerWidth > 1000) {
-  ScrollSmoother.create({
-    smooth: 2,
-    effects: true,
-  });
+  try {
+    ScrollSmoother.create({
+      smooth: 2,
+      effects: true,
+    });
+  } catch (e) {
+    console.error("❌ Error creating ScrollSmoother:", e);
+  }
 }
 const larguraTela = window.innerWidth;
+let resizeTimeout;
 window.addEventListener("resize", () => {
-  const larguraAtual = window.innerWidth;
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => {
+    const larguraAtual = window.innerWidth;
+    const diferenca = Math.abs(larguraAtual - larguraTela);
 
-  const diferenca = Math.abs(larguraAtual - larguraTela);
-
-  if (diferenca > 300) {
-    location.reload();
-  }
+    if (diferenca > 300) {
+      location.reload();
+    }
+    
+    // Update Three.js camera and renderer if they exist
+    if (camera && renderizador) {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderizador.setSize(window.innerWidth, window.innerHeight);
+    }
+  }, 250);
 });
 
 const tlTransitionHero = gsap.timeline({
@@ -426,14 +449,17 @@ luzDirecional.position.set(5, 5, 5);
 cena.add(luzAmbiente, luzDirecional);
 
 // RENDERIZADOR
-const renderizador = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+const renderizador = new THREE.WebGLRenderer({ 
+  antialias: true, 
+  alpha: true,
+  powerPreference: "high-performance" 
+});
 renderizador.setSize(window.innerWidth, window.innerHeight);
 
-renderizador.physicallyCorrectLights = true;
+renderizador.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Limit pixel ratio for performance
 renderizador.outputColorSpace = THREE.SRGBColorSpace;
 renderizador.toneMapping = THREE.ACESFilmicToneMapping;
 renderizador.toneMappingExposure = 1.2;
-renderizador.setPixelRatio(window.devicePixelRatio);
 
 const div3d = document.querySelector(".div3d");
 div3d.appendChild(renderizador.domElement);

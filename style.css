@@ -9,32 +9,36 @@
   --brancoText: rgba(255, 255, 255, 0.75);
   --pretoTitle: rgba(0, 0, 0, 0.9);
   --pretoText: rgba(0, 0, 0, 0.75);
-  --bluePrimary: #0076FF;
-  --blueSecondary: #00C2FF;
-  --blueGradient: linear-gradient(135deg, #0076FF 0%, #00C2FF 100%);
-  --blueTint: rgba(0, 118, 255, 0.2);
+  --bluePrimary: #0088FF; /* Slightly more vibrant blue */
+  --blueSecondary: #00E0FF; /* More vibrant cyan-blue */
+  --blueGradient: linear-gradient(135deg, #0088FF 0%, #00E0FF 100%);
+  --blueTint: rgba(0, 136, 255, 0.25);
 }
 
 @font-face {
   font-family: "Clash";
   src: url("./assets/fonts/ClashDisplay-Bold.ttf");
   font-weight: 700;
+  font-display: swap;
 }
 @font-face {
   font-family: "Clash";
   src: url("./assets/fonts/ClashDisplay-Medium.ttf");
   font-weight: 500;
+  font-display: swap;
 }
 @font-face {
   font-family: "Clash";
   src: url("./assets/fonts/ClashDisplay-Regular.ttf");
   font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Clash";
   src: url("./assets/fonts/ClashDisplay-Light.ttf");
   font-weight: 300;
+  font-display: swap;
 }
 
 html,
@@ -228,6 +232,7 @@ main{
       text-align: center;
       width: 53vw;
       margin-bottom: 40px;
+      will-change: transform, opacity;
     }
   }
 
@@ -265,6 +270,7 @@ main{
     position: absolute;
     bottom: 0;
     left: 0;
+    will-change: filter;
   }
 }
 .botoes {
@@ -310,6 +316,7 @@ main{
   h2 {
     position: absolute;
     font-size: 12vw;
+    will-change: transform, filter, opacity;
   }
 }
 
@@ -317,6 +324,8 @@ main{
   width: 100%;
   min-height: 100vh;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 100vh;
 }
 
 footer {
