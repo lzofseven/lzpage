@@ -28,7 +28,8 @@ async function trackEvent(type) {
         fetch('/api/track', {
             method: 'POST',
             body: JSON.stringify({ type, page: 'orcamento', metadata: source }),
-            headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true
         });
     } catch (e) {
         console.error('Tracking error:', e);
@@ -37,6 +38,7 @@ async function trackEvent(type) {
 
 document.addEventListener('DOMContentLoaded', () => {
     trackEvent('visit');
+    trackEvent('start_funnel');
     const sections = document.querySelectorAll('.step');
     const nextBtn = document.getElementById('nextBtn');
     const prevBtn = document.getElementById('prevBtn');

@@ -212,7 +212,8 @@
                 fetch('/api/track', {
                     method: 'POST',
                     body: JSON.stringify({ type, page: 'index', metadata: source }),
-                    headers: { 'Content-Type': 'application/json' }
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true
                 });
             } catch (e) {}
         }
@@ -220,8 +221,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             trackEvent('visit');
             
-            // Track cliques nos botões de orçamento
-            document.querySelectorAll('a[href="/orcamento"]').forEach(btn => {
+            // Track cliques nos botões de orçamento (compatível com "orcamento" e "/orcamento")
+            document.querySelectorAll('a[href="orcamento"], a[href="/orcamento"]').forEach(btn => {
                 btn.addEventListener('click', () => trackEvent('start_funnel'));
             });
         });
