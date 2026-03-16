@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function sendToGoogleSheets(data) {
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5iE77mYmxZT4PJMdwgY4jLuqOYK-txAjWY72-CiVeMvDmaFTI9fDGRZ5M162r2OwU4Q/exec"; 
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyN5CJ89TnepbtzUpqKGN3f7X9DmyyWM5kW497C4ED9oS5yip2AXXlC2JIbxsk_PHjbfA/exec"; 
         
         if (SCRIPT_URL.includes("URL_DO_SEU_WEBHOOK_AQUI")) return;
 
