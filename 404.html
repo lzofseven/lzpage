@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Página Não Encontrada | LZ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body {
+            background-color: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .glitch-404 {
+            font-size: 15vw;
+            font-family: "Clash", sans-serif;
+            font-weight: 700;
+            line-height: 1;
+            background: var(--blueGradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            position: relative;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: var(--brancoText);
+            margin-top: -10px;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 35px;
+            background: var(--blueGradient);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px var(--blueTint);
+        }
+
+        .btn-back:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px var(--blueTint);
+        }
+
+        .background-glow {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, var(--blueTint) 0%, transparent 70%);
+            z-index: 1;
+            filter: blur(50px);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="error-container">
+        <h1 class="glitch-404">404</h1>
+        <p class="message">Ops! Parece que você se perdeu no espaço digital da LZ. Esta página não existe.</p>
+        <a href="/" class="btn-back">Voltar para a Terra</a>
+    </div>
+
+    <script>
+        // Animação GSAP
+        gsap.from(".glitch-404", {
+            y: 50,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power4.out"
+        });
+
+        gsap.from(".message", {
+            y: 30,
+            opacity: 0,
+            duration: 1.5,
+            delay: 0.3,
+            ease: "power4.out"
+        });
+
+        gsap.from(".btn-back", {
+            scale: 0.8,
+            opacity: 0,
+            duration: 1,
+            delay: 0.6,
+            ease: "back.out(1.7)"
+        });
+
+        // Mouse Move Glow
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.querySelector('.background-glow');
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            gsap.to(glow, {
+                x: x - (window.innerWidth / 2),
+                y: y - (window.innerHeight / 2),
+                duration: 2,
+                ease: "power2.out"
+            });
+        });
+    </script>
+</body>
+</html>
