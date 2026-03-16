@@ -579,16 +579,26 @@ splits.forEach((split) => {
   });
 });
 
+let isVisible = false;
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    isVisible = entry.isIntersecting;
+    if (isVisible) animar();
+  });
+}, { threshold: 0.1 });
+
+if (div3d) observer.observe(div3d);
+
 function animar() {
+  if (!isVisible) return;
+
   if (objeto) {
     objeto.rotation.y += 0.005;
   }
 
-  requestAnimationFrame(animar);
   renderizador.render(cena, camera);
+  requestAnimationFrame(animar);
 }
-
-animar();
 
 //PRELOADER
 const preloaderText = document.querySelector(".preloader-text");
