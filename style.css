@@ -747,11 +747,19 @@ footer {
 }
 
 .header-funil {
-    padding: 3% 4vw;
+    padding: 20px 5%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center; /* Centralizado como o usuário gosta */
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: #000;
+    width: 100%;
+}
+
+.header-funil h1 {
+    font-size: 24px;
+    margin-bottom: 0;
+    color: #fff;
 }
 
 .voltar {
@@ -775,9 +783,19 @@ footer {
 
 .funil-container {
     max-width: 800px;
-    margin: 8vw auto;
-    padding: 0 4vw;
+    margin: 40px auto;
+    padding: 0 5vw;
     flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-funil {
+    margin-top: auto;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 .progress-bar {
