@@ -937,12 +937,13 @@ footer {
         width: 16px !important;
     }
     .funil-container { 
-        margin: 10vw auto; 
+        margin: 5vw auto; 
         padding: 0 6vw;
     }
     .step h2 { 
-        font-size: 26px; 
-        margin-bottom: 30px;
+        font-size: 22px; 
+        margin-bottom: 20px;
+        line-height: 1.3;
     }
     .radio-options, .urgencia-options {
         gap: 12px;

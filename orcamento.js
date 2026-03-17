@@ -58,10 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // Tracking da etapa
         trackEvent(`step_${currentStep}`);
         
-        gsap.fromTo(`.step[data-step="${currentStep}"]`, 
-            { opacity: 0, x: 50 }, 
-            { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }
-        );
+        if (typeof gsap !== 'undefined') {
+            gsap.fromTo(`.step[data-step="${currentStep}"]`, 
+                { opacity: 0, x: 20 }, 
+                { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }
+            );
+        }
+
+        // Garante que o usuário veja o topo da nova pergunta (importante no mobile)
+        window.scrollTo({ top: 0, behavior: 'smooth' });
 
         // Update Buttons
         prevBtn.style.display = currentStep === 1 ? 'none' : 'flex';
