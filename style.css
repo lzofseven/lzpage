@@ -168,10 +168,17 @@ p {
   font-family: "Clash", "Inter", Sans-Serif;
 }
 
-main{
+.body-funil main {
+  width: 100%;
+  height: auto !important;
+  min-height: 80vh !important;
+  overflow-y: visible !important;
+  display: block !important;
+}
+
+main {
   width: 100%;
   height: 100lvh;
-  
   overflow: hidden;
 }
 
@@ -796,6 +803,7 @@ footer {
     display: flex;
     justify-content: center;
     width: 100%;
+    position: relative; /* Ajuste para não sobrepor */
 }
 
 .progress-bar {
@@ -983,4 +991,3 @@ footer {
         font-size: 18px;
     }
 }
-
